@@ -1,0 +1,24 @@
+name,ex,correct,gt,dks_self,abs_err
+Air Squat,av_squat,1,4,4,0
+Bodyweight deep squat,av_squat,1,4,4,0
+Bodyweight Half Squat - angled view,av_squat,0,3,3,0
+Bodyweight Squat - Chair Supported,av_squat,1,3,3,0
+Bodyweight squat angled view,av_squat,1,5,5,0
+Bodyweight squat with chair video 2,av_squat,1,2,2,0
+Active Shoulder Abduction With Small Weight - 3 reps,av_shoulder_abduction,1,3,3,0
+Active Shoulder Abduction,av_shoulder_abduction,0,1,1,0
+Incorrect,av_shoulder_abduction,0,1,1,0
+"Movement inaccurate, bending elbow and using  body",av_shoulder_abduction,0,3,3,0
+"Movement inaccurate, bending elbow",av_shoulder_abduction,0,3,3,0
+Movement ok but too fast,av_shoulder_abduction,0,4,4,0
+Shoulder Abduction - Neutral,av_shoulder_abduction,1,2,2,0
+Shoulder Abduction - Supinated,av_shoulder_abduction,1,2,2,0
+Shoulder abduction with a band,av_shoulder_abduction,1,4,4,0
+Shoulder abduction with a band2,av_shoulder_abduction,1,3,3,0
+Active Straight Leg Raise - 3 reps,av_slr,1,3,3,0
+Straight Leg Raise - 3 reps,av_slr,1,3,3,0
+Straight Leg Raise - Angled view,av_slr,1,3,3,0
+Straight Leg Raise - lower raise and slightly angled view,av_slr,1,5,5,0
+Swiss Ball Curl Up,av_swiss_ball,1,3,3,0
+Swiss Ball Jack Knife - 3 reps,av_swiss_ball,0,3,5,2
+Swiss Ball Jack Knife,av_swiss_ball,1,4,4,0

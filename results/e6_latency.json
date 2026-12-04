@@ -1,0 +1,23 @@
+{
+ "mediapipe_ms_per_frame": {
+  "mean": 41.67156982421875,
+  "median": 35.96971893310547,
+  "p95": 79.96739959716797,
+  "n_frames": 372980
+ },
+ "dks_angles_ms_per_frame": 0.006585559247375043,
+ "dks_scoring_ms_per_rep": {
+  "mean": 0.36789158455687415,
+  "p95": 0.5280750006022572,
+  "n": 426
+ },
+ "cpu": "Model name:                              Intel(R) Xeon(R) Processor @ 2.80GHz",
+ "mediapipe_idle_single_process": {
+  "median_ms": 27.6,
+  "mean_ms": 28.9,
+  "p95_ms": 35.9,
+  "decode_ms": 6.0,
+  "frames": 380,
+  "video": "PM_008 cam17 1080x1920"
+ }
+}

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exercise Rating Study</title>
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--ink:#1d1d1b;--muted:#6b6b66;--line:#ddddd8;--accent:#1f5fa8;--accent-soft:#e6eef8;--ok:#2e7d4f;--warn:#b5651d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header h1{font-size:16px;margin:0;flex:1}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;width:200px}
+.bar>div{height:100%;background:var(--accent);width:0}
+main{max-width:1180px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
+h2{font-size:18px;margin:0 0 8px}
+h3{font-size:15px;margin:16px 0 6px}
+p{margin:6px 0}
+.muted{color:var(--muted)}
+video{width:100%;max-height:420px;background:#000;border-radius:8px}
+.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:18px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.q{margin:12px 0}
+.q>label.t{display:block;font-weight:600;margin-bottom:4px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts label{border:1px solid var(--line);border-radius:6px;padding:5px 9px;cursor:pointer;user-select:none;background:#fff}
+.opts input{display:none}
+.opts input:checked+span{font-weight:600}
+.opts label:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.col{flex-direction:column;align-items:stretch}
+textarea,input[type=text]{width:100%;font:inherit;padding:7px;border:1px solid var(--line);border-radius:6px}
+button{font:inherit;padding:8px 16px;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}
+button.sec{background:#fff;color:var(--accent)}
+button:disabled{opacity:.45;cursor:default}
+.nav{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-top:14px;flex-wrap:wrap}
+.sys{border:1px solid var(--line);border-radius:8px;padding:12px;background:#fafaf8}
+.verdict{font-weight:700}
+.comp{display:grid;grid-template-columns:150px 1fr 40px;gap:8px;align-items:center;font-size:13px;margin:3px 0}
+.comp .track{height:9px;background:var(--line);border-radius:5px;overflow:hidden}
+.comp .fill{height:100%;background:var(--accent)}
+.comp.low .fill{background:var(--warn)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}
+.err{color:#a33;font-size:13px;margin-left:8px}
+.tag{display:inline-block;font-size:12px;padding:1px 7px;border-radius:10px;background:var(--accent-soft);color:var(--accent);margin-left:6px}
+</style>
+</head>
+<body>
+<header><h1>Exercise Rating Study</h1><span id="who" class="muted"></span><div class="bar"><div id="prog"></div></div><span id="progt" class="muted"></span><button class="sec" id="exportTop">Save answers</button></header>
+<main id="app"></main>
+<script>
+const DATA = __DATA__;
+const ERRORS = [
+ ['range','Reduced range of motion'],['end','End position not reached / wrong start position'],
+ ['path','Movement path or pattern differs'],['speed','Too fast or too slow'],['jerky','Jerky or uneven movement'],
+ ['support','Supporting joint wrong (e.g. elbow or knee angle)'],['comp','Compensation (e.g. trunk lean, hip hike)'],
+ ['other_part','Another body part wrong'],['none','No error'],['other','Other (describe)']];
+const FORM_VERSION = '__VERSION__';
+// answers are stored per rater code, so several raters can use one browser
+function keyOf(r){return 'dks_rating_v2_'+r}
+function fresh(){return {rater:'', phase:0, i:0, blind:{}, fb:{}, cfg:{}, started:null, t:{}}}
+function get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
+function load(){const cur=(()=>{try{return localStorage.getItem('dks_rating_current')}catch(e){return null}})();return cur?get(keyOf(cur)):null}
+let S = load() || fresh(); S.t=S.t||{};
+let CUR = null; // id of the item on screen, for answer timestamps
+function save(){const now=new Date().toISOString();S.updated=now;if(CUR){const t=S.t[CUR]||(S.t[CUR]={first:now});t.last=now}
+ try{localStorage.setItem(keyOf(S.rater),JSON.stringify(S));localStorage.setItem('dks_rating_current',S.rater)}catch(e){}}
+function sysOf(id){if(!sysOf.c)sysOf.c=JSON.parse(decodeURIComponent(escape(atob(DATA.sys))));return sysOf.c[id]}
+function h(tag,attrs={},...kids){const e=document.createElement(tag);for(const[k,v]of Object.entries(attrs)){if(k==='on')for(const[ev,fn]of Object.entries(v))e.addEventListener(ev,fn);else if(k==='html')e.innerHTML=v;else e.setAttribute(k,v)}for(const c of kids.flat())if(c!=null)e.append(c.nodeType?c:document.createTextNode(c));return e}
+function hash(s){let x=2166136261;for(const c of s){x^=c.charCodeAt(0);x=Math.imul(x,16777619)}return x>>>0}
+function rng(seed){return()=>{seed=(seed+0x6D2B79F5)|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuffle(a,r){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const byId=Object.fromEntries(DATA.items.map(x=>[x.id,x]));
+const EXS=[...new Set(DATA.items.map(x=>x.exercise))];
+function blindOrder(){ // exercise blocks in random order, clips shuffled within; repeats appended at the end of their block
+ const r=rng(hash(S.rater||'x'));const out=[];
+ for(const ex of shuffle(EXS,r)){const ids=shuffle(DATA.items.filter(x=>x.exercise===ex).map(x=>x.id),r);
+  const reps=DATA.repeats.filter(id=>byId[id].exercise===ex).map(id=>id+'_r');out.push(...ids,...reps)}
+ return out}
+function fbOrder(){return shuffle(DATA.items.map(x=>x.id),rng(hash((S.rater||'x')+'fb')))}
+function radio(name,opts,val,onch,col){return h('div',{class:'opts'+(col?' col':'')},opts.map(([v,l])=>{const inp=h('input',{type:'radio',name,value:v});if(String(val)===String(v))inp.checked=true;inp.addEventListener('change',()=>onch(v));return h('label',{},inp,h('span',{},l))}))}
+function video(id){return h('video',{src:'clips/'+DATA.clip[id.replace('_r','')]+'.mp4',controls:'',loop:'',autoplay:'',muted:'',playsinline:''})}
+function speedBtns(){const wrap=h('div',{class:'opts',style:'margin-top:6px'});[['1','Normal speed'],['0.5','Half speed']].forEach(([v,l])=>{wrap.append(h('button',{class:'sec',on:{click:()=>{document.querySelectorAll('video').forEach(x=>x.playbackRate=+v)}}},l))});return wrap}
+function progress(){const nb=blindOrder().length,nf=DATA.items.length,ne=EXS.length;
+ const done=Object.keys(S.blind).filter(k=>complete(S.blind[k],'b')).length+Object.keys(S.fb).filter(k=>complete(S.fb[k],'f')).length+Object.keys(S.cfg).filter(k=>S.cfg[k]&&S.cfg[k].agree).length;
+ const tot=nb+nf+ne;document.getElementById('prog').style.width=(100*done/tot)+'%';document.getElementById('progt').textContent=done+' / '+tot;
+ document.getElementById('who').textContent=S.rater?('Rater: '+S.rater):''}
+function complete(a,k){if(!a)return false;return k==='b'?(a.correct!=null&&a.quality!=null&&a.error!=null):(a.verdict!=null&&a.named!=null&&a.useful!=null)}
+function render(){const app=document.getElementById('app');app.innerHTML='';progress();
+ if(S.phase===0)return app.append(intro());
+ if(S.phase===1)return app.append(blindPage());
+ if(S.phase===2)return app.append(fbIntro());
+ if(S.phase===3)return app.append(fbPage());
+ if(S.phase===4)return app.append(cfgPage());
+ app.append(donePage())}
+function intro(){const inp=h('input',{type:'text',placeholder:'Your initials or rater code, e.g. PT1',value:S.rater});
+ return h('div',{class:'card'},h('h2',{},'Welcome'),
+  h('p',{},'Thank you for helping. You will watch short clips of single exercise repetitions from a public research dataset (REHAB24-6), filmed from two cameras at the same time (left: camera 1, right: camera 2).'),
+  h('p',{},'The study has three parts and takes about 60 to 90 minutes. Your answers are saved in this browser as you go, so you can close the page and continue later on the same computer.'),
+  h('ol',{},h('li',{},'Part 1: rate each repetition on your own clinical judgement. You will not see any system output in this part. A few clips appear twice; please rate them independently.'),
+   h('li',{},'Part 2: see what an automatic system said about each repetition and tell us whether it is right and useful.'),
+   h('li',{},'Part 3: review which joints the system checks for each exercise.')),
+  h('p',{},'At the start of each exercise you will see one example of the intended movement. Please do not discuss the clips with other raters. When you finish, press "Save answers" and send the downloaded file to the study team.'),
+  h('div',{class:'q'},h('label',{class:'t'},'Rater code'),inp),
+  h('div',{class:'nav'},h('span'),h('button',{on:{click:()=>{const v=inp.value.trim();if(!v){inp.focus();return}if(v!==S.rater){const old=get(keyOf(v))||(()=>{const l=get('dks_rating_v1');return l&&l.rater===v?l:null})();S=old||fresh();S.t=S.t||{};S.rater=v}
+   if(S.phase>0){save();return render()}S.phase=1;S.i=0;S.started=S.started||new Date().toISOString();save();render()}}},'Start part 1')))}
+function blindPage(){const order=blindOrder();const id=order[S.i];const it=byId[id.replace('_r','')];const a=S.blind[id]||(S.blind[id]={});CUR=id;
+ const first=S.i===0||byId[order[S.i-1].replace('_r','')].exercise!==it.exercise;
+ const ref=DATA.reference[it.exercise];
+ const card=h('div',{class:'card'});
+ card.append(h('h2',{},`Part 1 · ${it.exercise}`,h('span',{class:'tag'},`clip ${S.i+1} of ${order.length}`)));
+ if(first&&ref)card.append(h('div',{class:'sys',style:'margin-bottom:14px'},h('p',{},h('b',{},'Example of the intended movement: '),it.exercise),h('video',{src:'clips/'+DATA.clip[ref]+'.mp4',controls:'',loop:'',muted:'',playsinline:'',style:'max-height:260px'})));
+ const q=h('div');
+ const upd=()=>{save();progress();next.disabled=!complete(a,'b')};
+ q.append(h('div',{class:'q'},h('label',{class:'t'},'1. Was this repetition performed correctly?'),radio(id+'c',[[1,'Correct'],[0,'Incorrect']],a.correct,v=>{a.correct=+v;upd()})));
+ q.append(h('div',{class:'q'},h('label',{class:'t'},'2. Overall quality'),radio(id+'q',[[1,'1 Very poor: not the intended exercise, or unsafe'],[2,'2 Poor: a major error (e.g. much less range, strong compensation)'],[3,'3 Fair: recognisable, but an error that needs correcting'],[4,'4 Good: small deviations, no correction needed'],[5,'5 Excellent: like the intended movement']],a.quality,v=>{a.quality=+v;upd()})));
+ q.append(h('div',{class:'q'},h('label',{class:'t'},'3. Main error (choose the most important one)'),radio(id+'e',ERRORS,a.error,v=>{a.error=v;upd()},true)));
+ const part=h('input',{type:'text',value:a.part||'',placeholder:'e.g. left knee, trunk, right elbow'});part.addEventListener('input',()=>{a.part=part.value;save()});
+ q.append(h('div',{class:'q'},h('label',{class:'t'},'4. Which body part? (optional)'),part));
+ const note=h('textarea',{rows:2,placeholder:'Optional comment'});note.value=a.note||'';note.addEventListener('input',()=>{a.note=note.value;save()});q.append(note);
+ const prev=h('button',{class:'sec',on:{click:()=>{S.i=Math.max(0,S.i-1);save();render()}}},'Back');
+ const next=h('button',{on:{click:()=>{if(S.i<order.length-1){S.i++}else{S.phase=2;S.i=0}save();render();scrollTo(0,0)}}},S.i<order.length-1?'Next':'Finish part 1');
+ next.disabled=!complete(a,'b');if(S.i===0)prev.disabled=true;
+ card.append(h('div',{class:'grid'},h('div',{},video(id),speedBtns()),q),h('div',{class:'nav'},prev,next));return card}
+function fbIntro(){return h('div',{class:'card'},h('h2',{},'Part 2 · System feedback'),
+ h('p',{},'Part 1 is locked now. You will see each clip again, together with what the automatic system reported. The system compares the repetition with correct repetitions by other people and reports:'),
+ h('ul',{},h('li',{},h('b',{},'Verdict: '),'whether it would ask the patient to correct anything.'),h('li',{},h('b',{},'Largest deviation: '),'the aspect of the movement that differs most from the correct repetitions, with the message a patient would see.'),h('li',{},h('b',{},'Component bars: '),'how close each aspect is to correct (1 = like the reference, 0 = far from it).')),
+ h('p',{},'Please judge each statement against what you see in the video.'),
+ h('div',{class:'nav'},h('span'),h('button',{on:{click:()=>{S.phase=3;S.i=0;save();render()}}},'Start part 2')))}
+const CLAB={amplitude:'Range of motion',end_range:'End position',shape:'Movement path',tempo:'Speed',smoothness:'Smoothness',secondary:'Supporting joint',compensation:'Compensation',posture:'Other body parts'};
+function fbPage(){const order=fbOrder();const id=order[S.i];const it=byId[id];const a=S.fb[id]||(S.fb[id]={});CUR='fb:'+id;const sv=sysOf(id);
+ const sys=h('div',{class:'sys'},h('p',{},h('span',{class:'muted'},'Verdict: '),h('span',{class:'verdict'},sv.verdict)),
+  h('p',{},h('span',{class:'muted'},'Largest deviation: '),h('b',{},sv.weakest_label)),h('p',{},h('span',{class:'muted'},'Message: '),'"'+sv.message_full+'"'),
+  h('div',{style:'margin-top:8px'},Object.entries(sv.components).map(([k,v])=>h('div',{class:'comp'+(v<0.7?' low':'')},h('span',{},CLAB[k]),h('div',{class:'track'},h('div',{class:'fill',style:`width:${Math.max(2,v*100)}%`})),h('span',{},v.toFixed(2))))));
+ const upd=()=>{save();progress();next.disabled=!complete(a,'f')};
+ const q=h('div');
+ q.append(h('div',{class:'q'},h('label',{class:'t'},'1. Do you agree with the verdict?'),radio(id+'v',[[1,'Agree'],[0,'Disagree']],a.verdict,v=>{a.verdict=+v;upd()})));
+ q.append(h('div',{class:'q'},h('label',{class:'t'},'2. Does the largest deviation name a real problem in this repetition?'),radio(id+'n',[[2,'Yes, the main problem'],[1,'A real but minor problem'],[0,'No']],a.named,v=>{a.named=+v;upd()})));
+ q.append(h('div',{class:'q'},h('label',{class:'t'},'3. How useful would this message be to a patient?'),radio(id+'u',[[1,'1 Not useful'],[2,'2'],[3,'3'],[4,'4'],[5,'5 Very useful']],a.useful,v=>{a.useful=+v;upd()})));
+ const note=h('textarea',{rows:2,placeholder:'Optional: what should the message have said?'});note.value=a.note||'';note.addEventListener('input',()=>{a.note=note.value;save()});q.append(note);
+ const prev=h('button',{class:'sec',on:{click:()=>{S.i=Math.max(0,S.i-1);save();render()}}},'Back');
+ const next=h('button',{on:{click:()=>{if(S.i<order.length-1){S.i++}else{S.phase=4}save();render();scrollTo(0,0)}}},S.i<order.length-1?'Next':'Finish part 2');
+ next.disabled=!complete(a,'f');if(S.i===0)prev.disabled=true;
+ return h('div',{class:'card'},h('h2',{},`Part 2 · ${it.exercise}`,h('span',{class:'tag'},`clip ${S.i+1} of ${order.length}`)),h('div',{class:'grid'},h('div',{},video(id),speedBtns(),h('div',{style:'margin-top:10px'},sys)),q),h('div',{class:'nav'},prev,next))}
+function cfgPage(){const card=h('div',{class:'card'},h('h2',{},'Part 3 · What the system checks'),h('p',{},'For each exercise the system follows one main joint angle to find and measure repetitions, checks one supporting joint, and watches one joint for compensation. It also checks all other joints against the correct repetitions. Please say whether these choices are appropriate.'));
+ const tb=h('table',{},h('tr',{},h('th',{},'Exercise'),h('th',{},'Main angle'),h('th',{},'Supporting joint'),h('th',{},'Compensation'),h('th',{},'Appropriate?'),h('th',{},'Suggested change')));
+ for(const ex of EXS){const c=DATA.configs[ex];const a=S.cfg[ex]||(S.cfg[ex]={});const t=h('input',{type:'text',value:a.change||''});t.addEventListener('input',()=>{a.change=t.value;save()});
+  tb.append(h('tr',{},h('td',{},ex),h('td',{},c.primary),h('td',{},c.secondary),h('td',{},c.comp),h('td',{},radio('cfg'+ex,[['yes','Yes'],['partly','Partly'],['no','No']],a.agree,v=>{a.agree=v;save();progress()})),h('td',{},t)))}
+ card.append(tb);const gen=h('textarea',{rows:3,placeholder:'Any other comments on the system or the study'});gen.value=S.comment||'';gen.addEventListener('input',()=>{S.comment=gen.value;save()});
+ card.append(h('h3',{},'General comments'),gen,h('div',{class:'nav'},h('button',{class:'sec',on:{click:()=>{S.phase=3;S.i=DATA.items.length-1;save();render()}}},'Back'),h('button',{on:{click:()=>{S.phase=5;S.finished=new Date().toISOString();save();render()}}},'Finish')));return card}
+function donePage(){return h('div',{class:'card'},h('h2',{},'Thank you'),h('p',{},'Press the button to save your answers as a file, then send that file to the study team.'),h('div',{class:'nav'},h('button',{class:'sec',on:{click:()=>{S.phase=4;save();render()}}},'Back to part 3'),h('button',{on:{click:exportAll}},'Save answers')),h('p',{class:'muted',style:'margin-top:18px'},'Another rater on this computer? Save your answers first, then: ',h('button',{class:'sec',on:{click:()=>{S=fresh();try{localStorage.removeItem("dks_rating_current")}catch(e){}render()}}},'Start as a new rater')))}
+function exportAll(){const out={study:'DKS clinician rating v1',form_version:FORM_VERSION,user_agent:navigator.userAgent,order:{blind:blindOrder(),feedback:fbOrder()},times:S.t,rater:S.rater,started:S.started,finished:S.finished||null,saved:new Date().toISOString(),blind:S.blind,feedback:S.fb,config:S.cfg,comment:S.comment||''};
+ const blob=new Blob([JSON.stringify(out,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`ratings_${(S.rater||'rater').replace(/[^A-Za-z0-9_-]/g,'')}.json`;document.body.append(a);a.click();a.remove()}
+document.getElementById('exportTop').addEventListener('click',exportAll);
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+name,ex,alpha,score,amplitude,n_reps
+Air Squat,av_squat,1.0,0.8570851136988971,1.0,4
+Air Squat,av_squat,0.7,0.852488324050066,0.9396324894325401,4
+Air Squat,av_squat,0.5,0.1550958285402989,0.1574923972729476,4
+Air Squat,av_squat,0.35,0.040241472640868886,0.006453189361392356,4
+Bodyweight deep squat,av_squat,1.0,0.16759002017342334,1.0,4
+Bodyweight deep squat,av_squat,0.7,0.28212989688611856,0.9977685241085459,4
+Bodyweight deep squat,av_squat,0.5,0.03935350975616174,0.19621840446112387,4
+Bodyweight deep squat,av_squat,0.35,0.005191166612176118,0.005221615509299786,4
+Bodyweight Squat - Chair Supported,av_squat,1.0,0.0838203106795643,0.980404627519227,3
+Bodyweight Squat - Chair Supported,av_squat,0.7,0.21982168612928277,0.8279349922239149,3
+Bodyweight Squat - Chair Supported,av_squat,0.5,0.08244182677239875,0.5089698027686939,3
+Bodyweight Squat - Chair Supported,av_squat,0.35,0.07080501745906098,0.3076864800213834,1
+Bodyweight squat angled view,av_squat,1.0,0.384532671138407,0.8348008473315026,5
+Bodyweight squat angled view,av_squat,0.7,0.09828568125616682,0.27422586225637413,5
+Bodyweight squat angled view,av_squat,0.5,0.036036990769806175,0.05033050167490748,5
+Bodyweight squat angled view,av_squat,0.35,0.0,0.0,0
+Bodyweight squat with chair video 2,av_squat,1.0,0.2563570843816831,0.950878813946588,2
+Bodyweight squat with chair video 2,av_squat,0.7,0.1948969474219884,0.6602949657542903,2
+Bodyweight squat with chair video 2,av_squat,0.5,0.07257163954220738,0.3041864743089413,2
+Bodyweight squat with chair video 2,av_squat,0.35,0.055969538265200194,0.12167528090278248,1
+Active Shoulder Abduction With Small Weight - 3 reps,av_shoulder_abduction,1.0,0.7773608429649089,1.0,3
+Active Shoulder Abduction With Small Weight - 3 reps,av_shoulder_abduction,0.7,0.727877468110588,1.0,3
+Active Shoulder Abduction With Small Weight - 3 reps,av_shoulder_abduction,0.5,0.2971819612712191,0.8721479316862418,3
+Active Shoulder Abduction With Small Weight - 3 reps,av_shoulder_abduction,0.35,0.0,0.0,0
+Shoulder Abduction - Neutral,av_shoulder_abduction,1.0,0.7817517745183633,1.0,2
+Shoulder Abduction - Neutral,av_shoulder_abduction,0.7,0.5792464872008571,1.0,2
+Shoulder Abduction - Neutral,av_shoulder_abduction,0.5,0.30513847329763677,0.923036540818174,2
+Shoulder Abduction - Neutral,av_shoulder_abduction,0.35,0.0,0.0,0
+Shoulder Abduction - Supinated,av_shoulder_abduction,1.0,0.7391196735430281,1.0,2
+Shoulder Abduction - Supinated,av_shoulder_abduction,0.7,0.6275964974865673,1.0,2
+Shoulder Abduction - Supinated,av_shoulder_abduction,0.5,0.7378602642178809,0.933779548611383,2
+Shoulder Abduction - Supinated,av_shoulder_abduction,0.35,0.0,0.0,0
+Shoulder abduction with a band,av_shoulder_abduction,1.0,0.032535701893543996,8.826221493707281e-06,4
+Shoulder abduction with a band,av_shoulder_abduction,0.7,0.033082794782359266,1.6682793388136296e-11,4
+Shoulder abduction with a band,av_shoulder_abduction,0.5,0.03413054327574424,2.1815387065740803e-17,4
+Shoulder abduction with a band,av_shoulder_abduction,0.35,0.0,0.0,0
+Shoulder abduction with a band2,av_shoulder_abduction,1.0,0.0866054897779031,3.5478199192835823e-12,3
+Shoulder abduction with a band2,av_shoulder_abduction,0.7,0.0926817620403496,5.772375861836806e-16,3
+Shoulder abduction with a band2,av_shoulder_abduction,0.5,0.0,0.0,0
+Shoulder abduction with a band2,av_shoulder_abduction,0.35,0.0,0.0,0
+Active Straight Leg Raise - 3 reps,av_slr,1.0,0.9180941828064837,1.0,3
+Active Straight Leg Raise - 3 reps,av_slr,0.7,0.9035751061941754,0.998533818611029,3
+Active Straight Leg Raise - 3 reps,av_slr,0.5,0.572523940040572,0.9435821008320301,3
+Active Straight Leg Raise - 3 reps,av_slr,0.35,0.4748999183272047,0.8214541157369846,3
+Straight Leg Raise - 3 reps,av_slr,1.0,0.12448841250179925,1.0,3
+Straight Leg Raise - 3 reps,av_slr,0.7,0.1758768562736407,0.9981502811450672,3
+Straight Leg Raise - 3 reps,av_slr,0.5,0.19102201567370178,0.9416440625143633,3
+Straight Leg Raise - 3 reps,av_slr,0.35,0.15688834788332118,0.8297656836483375,3
+Straight Leg Raise - Angled view,av_slr,1.0,0.5378257751992068,0.6807836032679987,3
+Straight Leg Raise - Angled view,av_slr,0.7,0.16353578895079235,0.0310619200006491,3
+Straight Leg Raise - Angled view,av_slr,0.5,0.06643422170353032,0.0005024339722044616,3
+Straight Leg Raise - Angled view,av_slr,0.35,0.0,0.0,0
+Straight Leg Raise - lower raise and slightly angled view,av_slr,1.0,0.030549006199882617,1.7572917969057431e-06,5
+Straight Leg Raise - lower raise and slightly angled view,av_slr,0.7,0.030709419046002467,2.1003153803157202e-08,4
+Straight Leg Raise - lower raise and slightly angled view,av_slr,0.5,0.0,0.0,0
+Straight Leg Raise - lower raise and slightly angled view,av_slr,0.35,0.0,0.0,0
+Swiss Ball Curl Up,av_swiss_ball,1.0,0.037165084661218324,0.028155864599555224,3
+Swiss Ball Curl Up,av_swiss_ball,0.7,0.009901011627494648,1.5825270689744035e-08,3
+Swiss Ball Curl Up,av_swiss_ball,0.5,0.009894550031467872,3.2558927926680214e-13,3
+Swiss Ball Curl Up,av_swiss_ball,0.35,0.009171129446082019,1.5386014856467108e-17,1
+Swiss Ball Jack Knife,av_swiss_ball,1.0,0.07835421688714231,1.0,4
+Swiss Ball Jack Knife,av_swiss_ball,0.7,0.006367888991891435,0.0014110202597444454,4
+Swiss Ball Jack Knife,av_swiss_ball,0.5,0.00785752241061899,5.630879367100105e-11,4
+Swiss Ball Jack Knife,av_swiss_ball,0.35,0.009616069909127455,1.520176726099238e-17,4

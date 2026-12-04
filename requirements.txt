@@ -1,0 +1,10 @@
+numpy>=2.0
+pandas>=2.2
+scipy>=1.13
+scikit-learn>=1.5
+dtaidistance>=2.3
+matplotlib>=3.8
+openpyxl>=3.1
+tslearn>=0.6        # DBA ablation only
+# Optional, only for extracting MediaPipe keypoints from the REHAB24-6 videos (scripts/extract_mediapipe.py)
+# and for cutting rating-study clips: mediapipe, opencv-python, ffmpeg (system package)

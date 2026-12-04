@@ -1,0 +1,27 @@
+Exercise Rating Study - instructions for raters
+==============================================
+
+What you need: a laptop or desktop computer with Chrome, Edge or Firefox, about 60 to 90 minutes, and no
+contact with the other raters about the clips.
+
+1. Unzip DKS_rating_study.zip (right-click > Extract All). Keep index.html and the "clips" folder together.
+2. Double-click index.html. It opens in your browser; no internet connection or account is needed.
+3. Enter the rater code you were given (for example PT1) and follow the three parts:
+   Part 1  Rate each repetition on your own judgement (correct or not, quality 1-5, main error).
+           Watch both camera views; use "Half speed" if helpful. A few clips appear twice on purpose.
+           Overall quality: compare with the example of the intended movement and judge as you would
+           for a patient you are supervising:
+             1 Very poor  not the intended exercise, or unsafe
+             2 Poor       a major error (e.g. much less range, strong compensation)
+             3 Fair       recognisable, but an error that needs correcting
+             4 Good       small deviations, no correction needed
+             5 Excellent  like the intended movement
+   Part 2  See what the automatic system reported for each clip and rate whether it is right and useful.
+   Part 3  Say whether the joints the system checks for each exercise are appropriate.
+4. Your answers are saved in the browser as you go. You can close the page and continue later, on the
+   same computer and in the same browser.
+5. When you finish, press "Save answers". A file named ratings_<your code>.json is downloaded.
+   Send that file to the study team.
+
+The videos come from the public REHAB24-6 research dataset (Masaryk University, CC BY-NC 4.0), recorded
+with the participants' consent for research use. Please do not copy or share the clips.
