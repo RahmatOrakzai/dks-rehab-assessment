@@ -1,8 +1,7 @@
 # Decomposed Kinematic Similarity (DKS)
 
 Code for *Decomposed Kinematic Similarity: Interpretable, Training-Free Assessment of Rehabilitation Exercises
-Across Motion Capture, Depth and Monocular Video* (manuscript submitted to IEEE Transactions on Neural Systems and
-Rehabilitation Engineering).
+Across Motion Capture, Depth and Monocular Video*.
 
 DKS scores each repetition of an exercise against correct repetitions performed by *other* people. It works on
 anatomical joint angles from any pose source (motion capture, Kinect, MediaPipe) and reports six named, monotone
