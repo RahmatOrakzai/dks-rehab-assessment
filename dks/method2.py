@@ -1,14 +1,14 @@
-"""DKS v2 candidates (development on UI-PRMD only; frozen before the held-out runs).
+"""Curve-based components of DKS and the final score.
 
-Additions over v1.1, each aimed at a failure mode seen in v1:
-  * curve-based secondary deviation: whole secondary-angle curves are compared with the reference
-    template, not only their peak and trough;
-  * a 'posture' component: every anatomical angle the configuration does not name is compared with
-    the reference, so errors at joints the clinician did not configure (e.g. the trunk in a lunge) are
-    still seen; the feedback names the joint;
-  * local references: robust statistics from the k reference repetitions closest to the test
-    repetition on the primary angle, which absorbs between-person differences in correct technique;
-  * aggregation variants (tempo and smoothness reported but not aggregated).
+  * secondary joints: whole secondary-angle curves are compared with the reference template, in addition to
+    their peak and trough;
+  * posture: every anatomical angle that the configuration does not name is compared with the reference, so
+    errors at joints the clinician did not configure (e.g. the trunk in a lunge) are still detected; the
+    feedback names the joint;
+  * score_final: the six scored components and their geometric mean (tempo and smoothness are kept for
+    feedback only).
+The helpers local_pool and subsets provide optional variants (nearest-neighbour references, region-restricted
+posture) that the final score does not use.
 """
 import numpy as np
 from dtaidistance import dtw
@@ -92,7 +92,7 @@ def region_of(name):
 
 
 def subsets(post, cfg):
-    """Exploratory half-body variants of the posture component (all = frozen v2)."""
+    """Region-restricted variants of the posture component (optional; the final score uses all angles)."""
     h = half_of(cfg)
     if h is None:
         return {'all': post, 'half': post, 'halfonly': post, 'other': post}
@@ -163,7 +163,7 @@ def local_pool(r, pool, cfg, k):
     return [pool[i] for i in np.argsort(dist)[:k]]
 
 
-# ----------------------------------------------------------------------------- final DKS score (frozen)
+# ----------------------------------------------------------------------------- final DKS score
 SCORED = ('amplitude', 'end_range', 'shape', 'secondary', 'compensation', 'posture')
 ALL_COMPONENTS = ('amplitude', 'end_range', 'shape', 'tempo', 'smoothness', 'secondary', 'compensation', 'posture')
 

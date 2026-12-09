@@ -18,7 +18,7 @@ KP_LEN = 50
 
 # ----------------------------------------------------------------------------- repetition bank
 def _kp_traj(J, s, e):
-    """Old-system representation: per-frame bounding-box-normalised joint coordinates (x/w, y/h),
+    """Keypoint representation of the keypoint NCC/DTW baselines: per-frame bounding-box-normalised joint coordinates (x/w, y/h),
     flattened, resampled to KP_LEN frames."""
     X = np.stack([J[k][s:e + 1] for k in CANON], 1).astype(float)   # (t, 12, d)
     X[~np.isfinite(X)] = np.nan

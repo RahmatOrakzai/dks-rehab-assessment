@@ -7,17 +7,18 @@ from matplotlib.patches import FancyBboxPatch
 
 out = sys.argv[1]
 boxes = ['Pose source\nVicon, Kinect,\nmocap, MediaPipe', 'Canonical joints\n12 keypoints\n+ up vector',
-         'Anatomical angles\nunsigned, Eq. (5)\n4 Hz low-pass', 'Repetitions\nprominence from\nclip or reference',
-         'Components vs.\nrobust reference\ndistribution', 'Score + feedback\ngeometric mean,\nweakest component']
-fig, ax = plt.subplots(figsize=(7.16, 1.55))
-ax.set_xlim(0, 6); ax.set_ylim(0, 1.55); ax.axis('off')
+         'Anatomical angles\nunsigned, Eq. (3)\n4 Hz low-pass', 'Repetitions\nprominence from\nclip or reference',
+         'Components vs.\npersonal\nreference', 'Score + feedback\ngeometric mean,\nweakest component']
+fig, ax = plt.subplots(figsize=(7.16, 1.7))
+ax.set_xlim(0, 6); ax.set_ylim(0, 1.7); ax.axis('off')
 for i, t in enumerate(boxes):
     ax.add_patch(FancyBboxPatch((i + 0.05, 0.42), 0.86, 0.7, boxstyle='round,pad=0.02', fc='#eaf1fb', ec='#2c5d9c', lw=0.8))
     ax.text(i + 0.48, 0.77, t, ha='center', va='center', fontsize=6.3, family='serif')
     if i < 5:
         ax.annotate('', xy=(i + 1.04, 0.77), xytext=(i + 0.93, 0.77), arrowprops=dict(arrowstyle='->', lw=0.8))
-ax.text(3, 1.38, 'Reference $\\mathcal{R}_u$: correct repetitions of other subjects only (leave-one-subject-out)',
-        ha='center', fontsize=6.5, family='serif')
+ax.text(3, 1.42, 'Reference $\\mathcal{R}_u$: three correct repetitions of the patient (medians, templates)\n'
+        '+ correct repetitions of other people (robust scales only); no training, no error labels',
+        ha='center', fontsize=6.3, family='serif')
 ax.text(4.48, 0.22, 'scored: amplitude · end range · shape · secondary · compensation · posture\n'
         'feedback only: tempo · smoothness', ha='center', va='center', fontsize=5.8, family='serif', style='italic')
 fig.savefig(os.path.join(out, 'fig_pipeline.pdf'), bbox_inches='tight')

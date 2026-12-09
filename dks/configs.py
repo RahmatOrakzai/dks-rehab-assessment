@@ -34,7 +34,7 @@ for k, v in EXERCISES.items():
     v.setdefault('pol', 1)
     v['name'] = k
 
-# Augmented Vision clips (MediaPipe 2D; external pilot, same definitions as the v1.0 pilot)
+# Pilot clips of the earlier Augmented Vision study (MediaPipe 2D)
 EXERCISES.update({
     'av_squat':              C(primary='knee_flex', secondary=['hip_flex'], comp=['trunk_lean'], pol=1, name='av_squat'),
     'av_shoulder_abduction': C(primary='shoulder_elev', secondary=['elbow_flex'], comp=['trunk_lean'], pol=1, name='av_shoulder_abduction'),

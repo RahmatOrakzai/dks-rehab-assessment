@@ -1,4 +1,4 @@
-"""DKS v1.0 (frozen for the paper): features, reference distribution, component scores.
+"""DKS: repetition segmentation, features, robust reference distribution and component scores.
 
 Conventions: the primary angle is multiplied by the exercise polarity so that a larger
 value always means "further into the movement". Reference statistics are robust
@@ -19,7 +19,7 @@ def keys_of(cfg):
     return [cfg['primary']] + list(cfg['secondary']) + list(cfg['comp'])
 
 
-SIDE_RULE = 'robust'     # v1.1: larger 2nd-98th percentile range; v1.0 used the raw range (ptp)
+SIDE_RULE = 'robust'     # working side: larger 2nd-98th percentile range of the primary angle
 LIMB = {'knee_flex', 'hip_flex', 'shoulder_elev', 'elbow_flex', 'forearm_yaw', 'forearm_vert'}
 
 

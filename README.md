@@ -1,22 +1,25 @@
 # Decomposed Kinematic Similarity (DKS)
 
-Code for *Decomposed Kinematic Similarity: Interpretable, Training-Free Assessment of Rehabilitation Exercises
-Across Motion Capture, Depth and Monocular Video* (manuscript submitted to IEEE Transactions on Neural Systems and
-Rehabilitation Engineering).
+Code for *Decomposed Kinematic Similarity: Training-Free, Real-Time Assessment of Rehabilitation Exercises from
+Three Correct Repetitions* (manuscript submitted to IEEE Transactions on Neural Systems and Rehabilitation
+Engineering).
 
-DKS scores each repetition of an exercise against correct repetitions performed by *other* people. It works on
-anatomical joint angles from any pose source (motion capture, Kinect, MediaPipe) and reports six named, monotone
-components (amplitude, end range, shape, secondary joints, compensation, posture). The score is their geometric mean,
-and the weakest component (including tempo and smoothness) becomes the feedback message. No training is needed.
+DKS scores every repetition of a rehabilitation exercise against three correct repetitions of the same patient,
+recorded once under supervision. Only the robust scales come from correct repetitions of other people, so nothing is
+trained and no incorrect repetition is ever labeled. DKS works on anatomical joint angles from any pose source
+(motion capture, Kinect, MediaPipe) and reports six named, monotone components (amplitude, end range, shape,
+secondary joints, compensation, posture). The score is their geometric mean, and the weakest component (including
+tempo and smoothness) becomes the feedback message. Scoring a repetition takes well under a millisecond on one CPU
+core, so a webcam system runs at the frame rate of the pose estimator.
 
 ## Repository layout
 
 | Path | Contents |
 |---|---|
-| `dks/` | The method: canonical joints and angles (`kin.py`), exercise configurations (`configs.py`), segmentation and scoring (`core.py`, `method.py`, `method2.py`), dataset loaders (`datasets.py`, `mp_loader.py`), baselines and statistics (`evalkit.py`) |
-| `scripts/` | Experiments, analysis and figure scripts (see below) |
+| `dks/` | The method: canonical joints and angles (`kin.py`), exercise configurations (`configs.py`), segmentation and scoring (`core.py`, `method.py`, `method2.py`), personal reference (`personal.py`), streaming scorer (`realtime.py`), dataset loaders (`datasets.py`, `mp_loader.py`), baselines and statistics (`evalkit.py`) |
+| `scripts/` | Experiments, analysis, figures, and the real-time demonstration (see below) |
 | `results/` | The result tables used in the paper (per-repetition scores and components for every dataset, pose source and method) |
-| `rating_study/` | The clinician rating form template, rater instructions and the pre-registered analysis plan |
+| `rating_study/` | The clinician rating form template, rater instructions and the analysis plan |
 
 The datasets and the clinicians' individual ratings are not included.
 
@@ -29,6 +32,33 @@ pip install -r requirements.txt
 ```
 
 Run all commands from the repository root with `PYTHONPATH=.` and single-threaded BLAS (`OMP_NUM_THREADS=1`).
+
+## Using DKS
+
+```python
+from dks import personal as P
+
+pop = P.population_reference(pool, cfg)         # once per exercise: correct repetitions of other people
+R, R2 = P.personal_reference(cal, cfg, pop)     # three correct repetitions of the patient
+out = P.score(rec, R, R2, cfg)                  # out['score'], out['components'], out['message']
+```
+
+Repetition records come from `dks.evalkit.reps_from_trial` with `dks.method2.add_body_curves`. For live input,
+`dks.realtime.StreamingDKS` takes one pose per frame, uses the first three repetitions for calibration and scores
+every later repetition as soon as it is completed.
+
+### Real-time demonstration (webcam or video file)
+
+```
+PYTHONPATH=. python scripts/build_population_reference.py rehab_c17 refs/population_2d.pkl   # once
+PYTHONPATH=. python scripts/realtime_demo.py --exercise r_squat --model pose_landmarker_full.task \
+        --population refs/population_2d.pkl [--video clip.mp4] [--log session.csv]
+```
+
+The demo needs `mediapipe` and `opencv-python` and the MediaPipe Pose Landmarker model (`pose_landmarker_full.task`,
+from the MediaPipe model page). Perform three correct repetitions first; every later repetition is shown with its
+score and message. Exercises: `r_arm_abduction`, `r_arm_vw`, `r_pushup`, `r_leg_abduction`, `r_lunge`, `r_squat`, or
+any configuration in `dks/configs.py`.
 
 ## Datasets
 
@@ -55,15 +85,22 @@ and set `DKS_DATA` (default `./data`) and `DKS_UIPRMD_SEG`. MediaPipe keypoints 
 
 ## Reproducing the paper
 
-Reproduce the statistics, tables and figures from the included results:
+`<dataset>` is `uiprmd`, `kimore`, `rehab3d`, `rehab_c17`, `rehab_c18`, `rehab_mp17` or `rehab_mp18`; see the
+docstring of each script for its arguments.
+
+Personal reference, ST-GCN and labeled-data analysis:
 
 ```
-PYTHONPATH=. python scripts/analysis.py results figs      # needs $DKS_DATA/rehab/Segmentation.csv
-PYTHONPATH=. python scripts/make_pipeline_fig.py figs
+PYTHONPATH=. python scripts/exp_personal.py <dataset> results/personal_<dataset>.csv
+PYTHONPATH=. python scripts/exp_stgcn.py <dataset> results/stgcn_<dataset>.csv
+PYTHONPATH=. python scripts/exp_stgcn_ext.py <dataset> personal results/stgcn_personal_<dataset>.csv
+PYTHONPATH=. python scripts/exp_stgcn_ext.py rehab3d curve results/stgcn_curve_rehab3d.csv
+PYTHONPATH=. python scripts/exp_dks_curve.py rehab3d results/dks_curve_rehab3d.csv
+PYTHONPATH=. python scripts/exp_latency_personal.py rehab3d results/latency_personal_rehab3d.json
+PYTHONPATH=. python scripts/make_personal_tables.py results figs
 ```
 
-Re-run the experiments from the raw data (`<dataset>` is `uiprmd`, `kimore`, `rehab3d`, `rehab_c17`, `rehab_c18`,
-`rehab_mp17` or `rehab_mp18`; see the docstring of each script for its arguments):
+Population reference, specificity, pose error, counting:
 
 ```
 PYTHONPATH=. python scripts/exp_main.py <dataset> base/e2_<dataset>.csv   # baselines
@@ -73,10 +110,11 @@ PYTHONPATH=. python scripts/exp_perturb.py ...                            # comp
 PYTHONPATH=. python scripts/exp_perturb_kp.py ...                         # joint-level reduced excursion
 PYTHONPATH=. python scripts/exp_noise.py ...; python scripts/exp_noise_final.py ...   # synthetic pose error
 PYTHONPATH=. python scripts/exp_counting.py ...                           # repetition counting
-PYTHONPATH=. python scripts/exp_latency.py ...                            # computational cost
+PYTHONPATH=. python scripts/analysis.py results figs                      # statistics, tables, figures
+PYTHONPATH=. python scripts/make_pipeline_fig.py figs
 ```
 
-`scripts/eval_v2.py` holds the development comparison on UI-PRMD that selected the final design.
+`scripts/eval_v2.py` holds the comparison of aggregation designs on the UI-PRMD development set.
 `scripts/exp_pilot_av_final.py` scores the pilot clips of our previous study, which are not public.
 
 ## Clinician rating study

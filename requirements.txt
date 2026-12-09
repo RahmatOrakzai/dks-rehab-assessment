@@ -8,3 +8,5 @@ openpyxl>=3.1
 tslearn>=0.6        # DBA ablation only
 # Optional, only for extracting MediaPipe keypoints from the REHAB24-6 videos (scripts/extract_mediapipe.py)
 # and for cutting rating-study clips: mediapipe, opencv-python, ffmpeg (system package)
+# Optional, only for the ST-GCN baseline (scripts/exp_stgcn.py, exp_stgcn_ext.py): torch
+# Optional, for the real-time demo (scripts/realtime_demo.py): mediapipe, opencv-python
