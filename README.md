@@ -1,8 +1,7 @@
 # Decomposed Kinematic Similarity (DKS)
 
 Code for *Decomposed Kinematic Similarity: Training-Free, Real-Time Assessment of Rehabilitation Exercises from
-Three Correct Repetitions* (manuscript submitted to IEEE Transactions on Neural Systems and Rehabilitation
-Engineering).
+Three Correct Repetitions*.
 
 DKS scores every repetition of a rehabilitation exercise against three correct repetitions of the same patient,
 recorded once under supervision. Only the robust scales come from correct repetitions of other people, so nothing is
