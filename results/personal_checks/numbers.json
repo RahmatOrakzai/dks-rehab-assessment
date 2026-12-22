@@ -1,0 +1,215 @@
+{
+ "blocks": {
+  "recordings": 65,
+  "both": 62,
+  "switches": {
+   "1": 28,
+   "2": 5,
+   "3": 25,
+   "4": 2,
+   "5": 1,
+   "6": 1
+  },
+  "starts_correct": 56
+ },
+ "n_uiprmd": {
+  "n": 1639,
+  "correct": 676,
+  "subjects": 10
+ },
+ "n_rehab3d": {
+  "n": 855,
+  "correct": 413,
+  "subjects": 10
+ },
+ "n_rehab_c17": {
+  "n": 855,
+  "correct": 413,
+  "subjects": 10
+ },
+ "n_rehab_c18": {
+  "n": 855,
+  "correct": 413,
+  "subjects": 10
+ },
+ "n_rehab_mp17": {
+  "n": 855,
+  "correct": 413,
+  "subjects": 10
+ },
+ "n_rehab_mp18": {
+  "n": 855,
+  "correct": 413,
+  "subjects": 10
+ },
+ "per_exercise": {
+  "UI-PRMD": {
+   "pmix_dks": {
+    "u_aslr": 0.993,
+    "u_deep_squat": 0.965,
+    "u_hurdle_step": 0.979,
+    "u_inline_lunge": 0.916,
+    "u_sh_abduction": 0.996,
+    "u_sh_extension": 0.984,
+    "u_sh_rotation": 0.999,
+    "u_sh_scaption": 0.979,
+    "u_side_lunge": 0.943,
+    "u_sit_to_stand": 0.984
+   },
+   "loso_dks": {
+    "u_aslr": 0.843,
+    "u_deep_squat": 0.902,
+    "u_hurdle_step": 0.912,
+    "u_inline_lunge": 0.797,
+    "u_sh_abduction": 0.96,
+    "u_sh_extension": 0.886,
+    "u_sh_rotation": 0.781,
+    "u_sh_scaption": 0.802,
+    "u_side_lunge": 0.763,
+    "u_sit_to_stand": 0.797
+   },
+   "pers_b_angle_dtw": {
+    "u_aslr": 0.957,
+    "u_deep_squat": 0.964,
+    "u_hurdle_step": 0.96,
+    "u_inline_lunge": 0.882,
+    "u_sh_abduction": 0.99,
+    "u_sh_extension": 0.904,
+    "u_sh_rotation": 0.998,
+    "u_sh_scaption": 0.984,
+    "u_side_lunge": 0.935,
+    "u_sit_to_stand": 0.915
+   }
+  },
+  "R24 3D": {
+   "pmix_dks": {
+    "r_arm_abduction": 0.74,
+    "r_arm_vw": 0.585,
+    "r_leg_abduction": 0.843,
+    "r_lunge": 0.831,
+    "r_pushup": 0.999,
+    "r_squat": 0.756
+   },
+   "loso_dks": {
+    "r_arm_abduction": 0.617,
+    "r_arm_vw": 0.631,
+    "r_leg_abduction": 0.762,
+    "r_lunge": 0.734,
+    "r_pushup": 0.885,
+    "r_squat": 0.364
+   },
+   "pers_b_angle_dtw": {
+    "r_arm_abduction": 0.806,
+    "r_arm_vw": 0.707,
+    "r_leg_abduction": 0.72,
+    "r_lunge": 0.864,
+    "r_pushup": 0.997,
+    "r_squat": 0.791
+   }
+  },
+  "c17-proj": {
+   "pmix_dks": {
+    "r_arm_abduction": 0.656,
+    "r_arm_vw": 0.524,
+    "r_leg_abduction": 0.612,
+    "r_lunge": 0.589,
+    "r_pushup": 1.0,
+    "r_squat": 0.643
+   },
+   "loso_dks": {
+    "r_arm_abduction": 0.674,
+    "r_arm_vw": 0.569,
+    "r_leg_abduction": 0.642,
+    "r_lunge": 0.67,
+    "r_pushup": 0.891,
+    "r_squat": 0.493
+   },
+   "pers_b_angle_dtw": {
+    "r_arm_abduction": 0.77,
+    "r_arm_vw": 0.665,
+    "r_leg_abduction": 0.552,
+    "r_lunge": 0.589,
+    "r_pushup": 0.966,
+    "r_squat": 0.662
+   }
+  },
+  "c18-proj": {
+   "pmix_dks": {
+    "r_arm_abduction": 0.636,
+    "r_arm_vw": 0.49,
+    "r_leg_abduction": 0.705,
+    "r_lunge": 0.82,
+    "r_pushup": 0.972,
+    "r_squat": 0.488
+   },
+   "loso_dks": {
+    "r_arm_abduction": 0.574,
+    "r_arm_vw": 0.624,
+    "r_leg_abduction": 0.729,
+    "r_lunge": 0.701,
+    "r_pushup": 0.732,
+    "r_squat": 0.356
+   },
+   "pers_b_angle_dtw": {
+    "r_arm_abduction": 0.699,
+    "r_arm_vw": 0.524,
+    "r_leg_abduction": 0.542,
+    "r_lunge": 0.804,
+    "r_pushup": 0.943,
+    "r_squat": 0.437
+   }
+  },
+  "MP-c17": {
+   "pmix_dks": {
+    "r_arm_abduction": 0.621,
+    "r_arm_vw": 0.566,
+    "r_leg_abduction": 0.583,
+    "r_lunge": 0.511,
+    "r_pushup": 0.986,
+    "r_squat": 0.644
+   },
+   "loso_dks": {
+    "r_arm_abduction": 0.639,
+    "r_arm_vw": 0.636,
+    "r_leg_abduction": 0.71,
+    "r_lunge": 0.585,
+    "r_pushup": 0.925,
+    "r_squat": 0.531
+   },
+   "pers_b_angle_dtw": {
+    "r_arm_abduction": 0.779,
+    "r_arm_vw": 0.646,
+    "r_leg_abduction": 0.567,
+    "r_lunge": 0.432,
+    "r_pushup": 0.996,
+    "r_squat": 0.645
+   }
+  },
+  "MP-c18": {
+   "pmix_dks": {
+    "r_arm_abduction": 0.531,
+    "r_arm_vw": 0.484,
+    "r_leg_abduction": 0.675,
+    "r_lunge": 0.707,
+    "r_pushup": 0.926,
+    "r_squat": 0.5
+   },
+   "loso_dks": {
+    "r_arm_abduction": 0.534,
+    "r_arm_vw": 0.58,
+    "r_leg_abduction": 0.757,
+    "r_lunge": 0.587,
+    "r_pushup": 0.738,
+    "r_squat": 0.393
+   },
+   "pers_b_angle_dtw": {
+    "r_arm_abduction": 0.571,
+    "r_arm_vw": 0.541,
+    "r_leg_abduction": 0.595,
+    "r_lunge": 0.74,
+    "r_pushup": 0.945,
+    "r_squat": 0.504
+   }
+  }
+ }
+}
